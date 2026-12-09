@@ -1,0 +1,320 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>qualido Hoodies · Modelle und Bezug</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Figtree:wght@400;500;600;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Roboto+Slab:wght@700&amp;display=swap">
+<style>
+/* Layout: Arbeitswand – Kopf mit Baukasten, dann Ideenraster aus Karten (Vorder-/Rückseite nebeneinander), Serien, Generator, Notizen */
+:root{
+  --bg:#EDF1F0; --surface:#FFFFFF; --stage:#DCE4E2; --fg:#122B2A; --muted:#4D6361;
+  --line:#C8D4D1; --accent:#0C7174; --accent-2:#E86F12; --chip:#E3EAE8; --ok:#1E8A6E; --warn:#B9770E; --no:#A62B6D;
+  --font-display:"Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1817; --surface:#162221; --stage:#24312F; --fg:#E3EDEB; --muted:#9BB0AD;
+  --line:#2C3D3B; --accent:#4FC0B6; --accent-2:#FF9A3D; --chip:#1E2C2B; --ok:#23876D; --warn:#A86C0C; --no:#A0306C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1817; --surface:#162221; --stage:#24312F; --fg:#E3EDEB; --muted:#9BB0AD;
+  --line:#2C3D3B; --accent:#4FC0B6; --accent-2:#FF9A3D; --chip:#1E2C2B; --ok:#23876D; --warn:#A86C0C; --no:#A0306C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+h3{font-size:1.2rem;font-weight:500}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{max-width:62ch;color:var(--muted);font-size:1.05rem}
+
+header.top{padding-block:40px 28px;display:grid;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--accent)}
+.brand svg{width:96px;height:auto}
+.brief{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.brief span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.85rem}
+
+section{padding-block:36px 8px;display:grid;gap:20px}
+.sec-head{display:grid;gap:8px}
+
+/* Baukasten */
+.kit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
+.panel{background:var(--surface);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.elements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.elements{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.el{display:grid;gap:6px;justify-items:center;text-align:center;font-size:.8rem;color:var(--muted)}
+.el svg{width:100%;height:64px}
+.colors{display:grid;gap:10px}
+.swrow{display:flex;flex-wrap:wrap;gap:8px}
+.chipc{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.chipc i{width:26px;height:26px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots i{width:22px;height:22px;border-radius:50%;display:inline-block}
+
+/* Filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Auswahl */
+.card{position:relative}
+.card.gone{display:none}
+.del{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;cursor:pointer}
+.del:hover{border-color:var(--no)}
+.del input{width:16px;height:16px;margin:0;accent-color:var(--no);cursor:pointer}
+.selbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 16px}
+.selbar b{font-variant-numeric:tabular-nums}
+.selbar span{flex:1 1 220px;font-size:.88rem;color:var(--muted)}
+.selbar button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.selbar button.go{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.selbar button:disabled{opacity:.45;cursor:default}
+
+/* Karten */
+.group{display:grid;gap:12px;margin-top:28px}
+.group[hidden]{display:none}
+.grp-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--fg);padding-top:14px;font-size:1.45rem;font-family:var(--font-display);font-weight:700}
+.grp-h small{font-family:inherit;font-size:.85rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.group .lede{margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
+.card{background:var(--surface);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.stage{background:var(--stage);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 8px 6px}
+.side{display:grid;justify-items:center;gap:2px}
+.side svg{width:100%;height:auto;max-width:260px;aspect-ratio:300/340}
+.side small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.body{padding:16px 18px 18px;display:grid;gap:10px;align-content:start}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.num{font-family:var(--font-display);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.72rem;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.tech{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.tech b{font-weight:600;color:var(--fg)}
+.sd{display:flex;gap:8px;align-items:baseline;font-size:.82rem;color:var(--muted)}
+.sd .pill{flex:none;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff}
+.sd .ja{background:var(--ok)}.sd .anpassen{background:var(--warn)}.sd .nein{background:var(--no)}
+.obs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.obs .panel{gap:6px;align-content:start}
+.obs .panel p{font-size:.9rem;color:var(--muted)}
+.obs .ref{font-size:.75rem;color:var(--accent);font-weight:600}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.guide .panel{gap:8px;align-content:start}
+.guide .panel p{font-size:.9rem}
+.guide .tip{color:var(--accent);font-weight:500}
+.swatches{display:flex;gap:6px;align-items:center}
+.swatches button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+
+/* Serien */
+.series{background:var(--surface);border-radius:16px;padding:18px;display:grid;gap:14px}
+.row8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;background:var(--stage);border-radius:12px;padding:12px 8px}
+@media (max-width:820px){.row8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.row8 figure{margin:0;display:grid;justify-items:center;gap:2px}
+.row8 svg{width:100%;height:auto;aspect-ratio:300/340}
+.row8 figcaption{font-size:.72rem;color:var(--muted);text-align:center}
+.wide{background:var(--stage);border-radius:12px;padding:12px;overflow-x:auto}
+.wide svg{width:100%;min-width:560px;height:auto;display:block}
+
+/* Generator */
+.gen-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--surface);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.gen{grid-template-columns:1fr}}
+.gen .card .body{padding:12px 16px 14px}
+
+/* Notizen */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.notes ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.notes li{max-width:60ch}
+.pf{display:none}.show-pf .pf{display:inline}
+@media (prefers-reduced-motion:no-preference){.card svg{transition:opacity .2s}}
+
+/* Reiter zwischen den Seiten */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tabs a{font-size:.9rem;font-weight:600;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs a:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Farbwähler */
+.pick{display:grid;gap:8px}
+.pick-row{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:start}
+.pick-row>span{font-size:.75rem;font-weight:600;color:var(--muted);padding-top:4px}
+.pick .swatches{flex-wrap:wrap;gap:6px}
+.pick .swatches button{width:26px;height:26px}
+.pick-name{font-size:.82rem;color:var(--muted);min-height:1.3em}
+.pick-name b{color:var(--fg);font-weight:600}
+.swrow .grp{display:grid;gap:6px;width:100%}
+.swrow .grp small{font-size:.72rem;color:var(--muted)}
+.swrow .grp div{display:flex;flex-wrap:wrap;gap:6px}
+.swrow .grp i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.shop{text-decoration:none;color:var(--fg);gap:6px;align-content:start;border:1px solid transparent}
+.shop:hover{border-color:var(--accent)}
+.shop b{font-family:var(--font-display);font-size:1.2rem;font-weight:600}
+.shop span{font-size:.9rem;color:var(--muted)}
+.shop .go{color:var(--accent);font-weight:600}
+.shop:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Hoodies: Favorit, Modellvergleich, Bezugsquellen */
+.fav{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.fav{grid-template-columns:1fr}}
+.fav .panel{gap:10px;align-content:start}
+.fav h3{font-size:1.5rem;font-weight:600}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:.92rem}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.cdots{display:flex;flex-wrap:wrap;gap:6px}
+.cdots i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.tbl{background:var(--surface);border-radius:14px;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:760px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:.78rem;color:var(--muted);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{font-weight:600}
+.tbl tr.top td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.note{font-size:.82rem;color:var(--muted)}
+</style>
+
+<style>.stage[hidden]{display:none}</style></head><body><div id="defs" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><svg width="0" height="0"><defs>
+<linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0C7174"></stop><stop offset="1" stop-color="#32B1A7"></stop></linearGradient>
+<linearGradient id="g-mint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#32B1A7"></stop><stop offset="1" stop-color="#86D1CB"></stop></linearGradient>
+<linearGradient id="g-dot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EF4F45"></stop><stop offset="1" stop-color="#EF8A45"></stop></linearGradient>
+<linearGradient id="g-orange" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#EF4F45"></stop><stop offset="1" stop-color="#EF9545"></stop></linearGradient>
+<linearGradient id="g-yellow" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#EFAB45"></stop><stop offset="1" stop-color="#EFC745"></stop></linearGradient>
+<linearGradient id="g-blue" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#3370C2"></stop><stop offset="1" stop-color="#339CC2"></stop></linearGradient>
+<linearGradient id="g-red" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#A62B6D"></stop><stop offset="1" stop-color="#E44A50"></stop></linearGradient>
+<linearGradient id="g-reflex" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECEFF2"></stop><stop offset="1" stop-color="#9AA0A8"></stop></linearGradient>
+<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000000" stop-opacity=".16"></stop><stop offset=".24" stop-color="#000000" stop-opacity="0"></stop><stop offset=".76" stop-color="#000000" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity=".16"></stop></linearGradient>
+<linearGradient id="shade-y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"></stop><stop offset="1" stop-color="#000000" stop-opacity=".12"></stop></linearGradient>
+<symbol id="s-ring" viewBox="0 0 284 285"><path fill-rule="evenodd" d="M141.868 284.464C63.7268 284.464 0 220.62 0 142.335C0 64.0506 63.7268 0.206543 141.868 0.206543C220.009 0.206543 283.736 64.0506 283.736 142.335C283.736 220.62 220.009 284.464 141.868 284.464ZM46.2773 142.335C46.2773 195.159 89.1412 238.101 141.868 238.101C194.594 238.101 237.458 195.159 237.458 142.335C237.458 89.512 194.594 46.5693 141.868 46.5693C89.1412 46.5693 46.2773 89.512 46.2773 142.335Z"></path></symbol>
+<symbol id="s-ringL" viewBox="0 0 181 181"><path fill-rule="evenodd" d="M90.5 130C112.315 130 130 112.315 130 90.5C130 68.6848 112.315 51 90.5 51C68.6848 51 51 68.6848 51 90.5C51 112.315 68.6848 130 90.5 130ZM90.5 181C140.482 181 181 140.482 181 90.5C181 40.5182 140.482 0 90.5 0C40.5182 0 0 40.5182 0 90.5C0 140.482 40.5182 181 90.5 181Z"></path></symbol>
+<symbol id="s-dot" viewBox="0 0 45 45"><circle cx="22.5" cy="22.5" r="22.5"></circle></symbol>
+<symbol id="s-cee" viewBox="0 0 282 282"><path d="M141 0C63.3369 0 0 63.3369 0 141C0 218.663 63.3369 282 141 282L259.003 282C271.821 282 282 271.821 282 259.003C282 246.185 271.821 236.005 259.003 236.005L141 236.005C88.5962 236.005 45.9946 193.404 45.9946 141C45.9946 88.5962 88.5963 45.9947 141 45.9947L259.003 45.9947C271.821 45.9947 282 35.8155 282 22.9973C282 10.1791 271.821 0 259.003 0L141 0Z"></path></symbol>
+<symbol id="s-pillH" viewBox="0 0 483 45"><rect width="483" height="45" rx="22.5"></rect></symbol>
+<symbol id="s-pillV" viewBox="0 0 45 241"><rect width="45" height="241" rx="22.5"></rect></symbol>
+<symbol id="s-hook" viewBox="0 0 478 287"><path d="M195.996 143.5L195.996 92.2858C195.996 79.2404 206.175 68.8808 218.993 68.8808C231.812 68.8808 241.991 79.2404 241.991 92.2858L241.991 143.5C241.991 196.833 284.593 240.19 336.998 240.19C389.402 240.19 432.005 196.833 432.005 143.5C432.005 90.1671 389.402 46.8102 336.998 46.8102L22.9977 46.8102C10.1793 46.8102 0 36.4505 0 23.405C0 10.3596 10.1793 0 22.9977 0L336.998 0C414.662 0 478 64.4598 478 143.5C478 222.54 414.662 287 336.998 287C259.334 287 195.996 222.54 195.996 143.5Z"></path></symbol>
+<symbol id="s-logo" viewBox="0 0 203.3 74.78"><path fill="currentColor" d="M30.45,74.78c-1.5,0-2.71-1.21-2.71-2.71V37.39c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42C7.44,53.97,0,46.54,0,37.39S7.44,20.81,16.58,20.81s16.58,7.44,16.58,16.58v34.68c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M53.77,53.97c-9.14,0-16.58-7.44-16.58-16.58v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,6.15,5,11.16,11.16,11.16s11.16-5,11.16-11.16v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,9.14-7.44,16.58-16.58,16.58Z"></path><path fill="currentColor" d="M104.83,53.97c-1.5,0-2.71-1.21-2.71-2.71v-13.87c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58v13.87c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M115.52,53.97c-1.5,0-2.71-1.21-2.71-2.71V2.71C112.81,1.21,114.02,0,115.52,0s2.71,1.21,2.71,2.71V51.26c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M126.21,53.97c-1.5,0-2.71-1.21-2.71-2.71V23.52c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v27.74c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M149.53,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58h4.42c1.5,0,2.71,1.21,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16V2.71C160.69,1.21,161.9,0,163.4,0s2.71,1.21,2.71,2.71V37.39c0,9.14-7.44,16.58-16.58,16.58Z"></path><path fill="currentColor" d="M186.72,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58-7.44,16.58-16.58,16.58Zm0-27.74c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16-5-11.16-11.16-11.16Z"></path><circle cx="126.21" cy="9.65" r="2.71" style="fill:var(--dot,#FF8000)"></circle></symbol>
+<symbol id="s-l-q" viewBox="0 0 203.3 74.78"><path d="M30.45,74.78c-1.5,0-2.71-1.21-2.71-2.71V37.39c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42C7.44,53.97,0,46.54,0,37.39S7.44,20.81,16.58,20.81s16.58,7.44,16.58,16.58v34.68c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-u" viewBox="0 0 203.3 74.78"><path d="M53.77,53.97c-9.14,0-16.58-7.44-16.58-16.58v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,6.15,5,11.16,11.16,11.16s11.16-5,11.16-11.16v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,9.14-7.44,16.58-16.58,16.58Z"></path></symbol><symbol id="s-l-a" viewBox="0 0 203.3 74.78"><path d="M104.83,53.97c-1.5,0-2.71-1.21-2.71-2.71v-13.87c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58v13.87c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-l" viewBox="0 0 203.3 74.78"><path d="M115.52,53.97c-1.5,0-2.71-1.21-2.71-2.71V2.71C112.81,1.21,114.02,0,115.52,0s2.71,1.21,2.71,2.71V51.26c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-i" viewBox="0 0 203.3 74.78"><path d="M126.21,53.97c-1.5,0-2.71-1.21-2.71-2.71V23.52c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v27.74c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-d" viewBox="0 0 203.3 74.78"><path d="M149.53,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58h4.42c1.5,0,2.71,1.21,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16V2.71C160.69,1.21,161.9,0,163.4,0s2.71,1.21,2.71,2.71V37.39c0,9.14-7.44,16.58-16.58,16.58Z"></path></symbol><symbol id="s-l-o" viewBox="0 0 203.3 74.78"><path d="M186.72,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58-7.44,16.58-16.58,16.58Zm0-27.74c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16-5-11.16-11.16-11.16Z"></path></symbol>
+<symbol id="s-l-dot" viewBox="0 0 203.3 74.78"><circle cx="126.21" cy="9.65" r="2.71"></circle></symbol>
+<clipPath id="cp-body-f"><path d="M112,50 C98,54 84,58 72,66 L80,136 L80,312 Q80,322 90,322 L210,322 Q220,322 220,312 L220,136 L228,66 C216,58 202,54 188,50 Q150,84 112,50 Z"></path></clipPath>
+<clipPath id="cp-body-b"><path d="M112,50 C98,54 84,58 72,66 L80,136 L80,312 Q80,322 90,322 L210,322 Q220,322 220,312 L220,136 L228,66 C216,58 202,54 188,50 Q150,62 112,50 Z"></path></clipPath>
+<clipPath id="cp-sl"><path d="M72,66 C54,72 44,84 40,100 L20,286 Q20,296 30,297 L44,298 Q54,298 55,288 L68,172 L80,136 Z"></path></clipPath>
+<clipPath id="cp-sr"><path d="M228,66 C246,72 256,84 260,100 L280,286 Q280,296 270,297 L256,298 Q246,298 245,288 L232,172 L220,136 Z"></path></clipPath>
+<clipPath id="cp-hood"><path d="M110,52 C106,40 122,28 150,28 C178,28 194,40 190,52 L184,118 Q150,142 116,118 Z"></path></clipPath>
+<clipPath id="cp-pocket"><rect x="0" y="0" width="300" height="233"></rect></clipPath>
+<clipPath id="cp-win-b"><rect x="90" y="142" width="120" height="152"></rect></clipPath>
+<clipPath id="cp-win-f"><rect x="92" y="112" width="116" height="114"></rect></clipPath>
+</defs></svg></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 203.3 74.78" role="img" aria-label="qualido"><use href="#s-logo" style="color:currentColor"></use></svg></div>
+    <div class="eyebrow">Mitarbeiter-Hoodies · Modelle und Bezug</div>
+    <h1>Welcher Hoodie?</h1>
+    <nav class="tabs" aria-label="Seiten"><a href="../">Alle Ideen</a><a href="../auswahl/">Auswahl: CI-Elemente</a><a href="./" aria-current="page">Hoodies</a><a href="../konfigurator/">Mein Hoodie</a></nav>
+    <p class="lede">Favorit ist der Earth Positive EP301: schlicht, 100 % Bio-Baumwolle, schwer genug für hohe Qualität und in vielen Farben. Darunter die Alternativen im Vergleich und Händler, bei denen sich rund 20 Stück in gemischten Farben und Größen bestellen lassen.</p>
+  </header>
+
+  <section aria-labelledby="fav-h">
+    <h2 id="fav-h">Favorit: Earth Positive EP301</h2>
+    <div class="fav">
+      <div class="panel">
+        <span class="eyebrow">Earth Positive · EP301</span>
+        <h3>Pullover Hoodie</h3>
+        <dl class="facts">
+          <dt>Material</dt><dd>100 % Bio-Baumwolle, kein Polyester</dd>
+          <dt>Stoff</dt><dd>300 g/m², innen angeraut (Brushed 3-ply)</dd>
+          <dt>Größen</dt><dd>XS bis 3XL, unisex</dd>
+          <dt>Farben</dt><dd>34, darunter verwaschene und Stone-Washed-Töne</dd>
+          <dt>Details</dt><dd>Kapuze doppellagig, Kängurutasche, flache Kordeln mit Metallenden, Metallösen</dd>
+          <dt>Druck</dt><dd>Reine Baumwolloberfläche, gut für Siebdruck, DTF und Stick</dd>
+        </dl>
+        <a class="go" href="https://earthpositivefuture.com/products/ep301" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none">Zum Hersteller ↗</a>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">Unsere Farbauswahl (18 von 34)</span>
+        <div class="cdots"><i title="White" style="background:#EFF3F8"></i><i title="Bone" style="background:#E7E0CB"></i><i title="Light Beige" style="background:#CBBEA8"></i><i title="Light Heather" style="background:#A2ACAE"></i><i title="Light Grey" style="background:#939997"></i><i title="Dark Heather" style="background:#727877"></i><i title="Stone Washed Grey" style="background:#535657"></i><i title="Light Charcoal" style="background:#46565E"></i><i title="French Navy" style="background:#20324C"></i><i title="Black" style="background:#0F0D10"></i><i title="Burnt Yellow" style="background:#D79A32"></i><i title="Faded Mustard" style="background:#C99247"></i><i title="Blue Dusk" style="background:#7297A6"></i><i title="Denim Blue" style="background:#2A455C"></i><i title="Stone Washed Sage Green" style="background:#6A8D73"></i><i title="Stone Washed Green" style="background:#415649"></i><i title="Cherry Red" style="background:#6F192A"></i><i title="Faded Burgundy" style="background:#854663"></i></div>
+        <p class="note">Neutrale Töne und Farben, die zur qualido-CI passen. Die Farbpunkte sind den Produktfotos nachempfunden und am Bildschirm nur ungefähr.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Weitere Modelle im Vergleich</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Modell</th><th>Material</th><th>Stoff</th><th>Schnitt und Details</th><th>Einschätzung</th></tr></thead>
+      <tbody>
+        <tr class="top"><td><b>Earth Positive EP301</b></td><td>100 % Bio-Baumwolle</td><td>300 g/m²</td><td>Klassisch, 34 Farben, XS–3XL</td><td>Favorit: bester Mix aus Qualität, Farbauswahl und Bezug in kleinen Mengen</td></tr>
+        <tr><td><b>Earth Positive EP31P</b> Heavy Hoodie</td><td>100 % Bio-Baumwolle, vegan</td><td>350 g/m²</td><td>Schwerer, fester Griff</td><td>Gleicher Hersteller, wenn er noch wertiger und dicker sein soll; Farbauswahl beim Händler prüfen</td></tr>
+        <tr><td><b>Stanley/Stella Cruiser 2.0</b> (SASU003)</td><td>Bio-Baumwolle mit 15–20 % recyceltem Polyester</td><td>ca. 350 g/m²</td><td>Moderner Standard-Schnitt, sehr viele Farben</td><td>Sehr gute Qualität und bekannt; nicht ganz polyesterfrei; meist über Druckereien bezogen</td></tr>
+        <tr><td><b>Neutral O63101</b></td><td>100 % Bio-Baumwolle, Fairtrade</td><td>300 g/m²</td><td>Raglanärmel</td><td>Ökologisch sehr stark (Fairtrade, EU Ecolabel); sportlicherer Schnitt, weniger Farben</td></tr>
+        <tr><td><b>Mantis Essential Hoodie</b> (M04)</td><td>81 % Bio-Baumwolle, 19 % recyceltes Polyester</td><td>280 g/m²</td><td>Doppellagige Kapuze, 7 Farben</td><td>Leichter und dünner als der EP301, mit Polyesteranteil</td></tr>
+        <tr><td><b>B&amp;C Inspire Hooded</b></td><td>Baumwolle „in Umstellung“ auf Bio</td><td>–</td><td>Klassisch</td><td>Kein vollwertiges Bio, daher eher nicht</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="buy-h">
+    <h2 id="buy-h">Wo sich 20 Stück bestellen lassen</h2>
+    <p class="lede">Ein Modell, gemischte Farben und Größen, ohne Mindestmenge.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Händler</th><th>Für wen</th><th>Preis EP301</th><th>Versand</th><th>Farben und Größen mischen</th><th>Druck/Stick</th></tr></thead>
+      <tbody>
+        <tr class="top"><td><b>Textil-Großhandel.eu</b></td><td>Nur Firmen</td><td>24,79 € netto pro Stück, ab 500 € Warenwert 23,55 €</td><td>Frei ab 150 € netto, sonst 4,90 €, ca. 1–3 Werktage</td><td>Ja, je Farbe eine Größenmatrix im selben Warenkorb</td><td>Ja, über das Design-Studio auf Anfrage</td></tr>
+        <tr><td><b>Foxxshirts.de</b></td><td>Privat und Firmen (Rechnungskauf für Firmen)</td><td>34,30 € inkl. MwSt.</td><td>Frei ab 50 €, versandfertig in 1–3 Arbeitstagen</td><td>Ja, einzeln je Farbe und Größe</td><td>Nicht gesehen</td></tr>
+        <tr><td><b>Tante Guerilla</b></td><td>Privat</td><td>34,90 € inkl. MwSt.</td><td>4,90 €, frei ab 75 €</td><td>Ja, einzeln je Farbe und Größe</td><td>Nicht gesehen</td></tr>
+        <tr><td><b>basic-shirts.de</b></td><td>–</td><td>Nicht geprüft</td><td>–</td><td>–</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Stand 9. Dezember 2026, laut den Seiten der Händler. Preise und Lieferbarkeit können sich ändern.</p>
+  </section>
+
+  <section aria-labelledby="shop-h">
+    <h2 id="shop-h">Links</h2>
+    <div class="shops">
+      <a class="panel shop" href="https://earthpositivefuture.com/products/ep301" target="_blank" rel="noopener">
+        <span class="eyebrow">Earth Positive</span>
+        <b>EP301 Pullover Hoodie</b>
+        <span>100 % Bio-Baumwolle, 300 g/m², ohne Polyester. Größen XS bis 3XL, 34 Farben. Die Hoodie-Farben auf dieser Seite sind dieser Palette nachempfunden.</span>
+        <span class="go">Zum Produkt ↗</span>
+      </a>
+      <a class="panel shop" href="https://stanleystella.com/de-eu/catalogsearch/result/?q=Hoodies" target="_blank" rel="noopener">
+        <span class="eyebrow">Stanley/Stella</span>
+        <b>Hoodies im Katalog</b>
+        <span>Bio-Baumwolle, viele Schnitte und Farben. Gut als Vergleich zum EP301.</span>
+        <span class="go">Zum Katalog ↗</span>
+      </a>
+      <a class="panel shop" href="https://studio.textil-grosshandel.eu/produkte/hoodies/" target="_blank" rel="noopener">
+        <span class="eyebrow">Textil-Großhandel</span>
+        <b>Hoodies vieler Marken</b>
+        <span>Großhandel für Firmen mit Earth Positive und vielen weiteren Marken, zum Beispiel B&amp;C. Auch Druck und Stick.</span>
+        <span class="go">Zum Shop ↗</span>
+      </a>
+      <a class="panel shop" href="https://www.basic-shirts.de/hoodies/damenbekleidung/herrenbekleidung/b-c/build-your-brand/fruit-of-the-loom/?lang=0&amp;cl=search&amp;searchparam=hoodies" target="_blank" rel="noopener">
+        <span class="eyebrow">basic-shirts.de</span>
+        <b>Hoodies verschiedener Marken</b>
+        <span>Damen- und Herren-Hoodies, zum Beispiel von B&amp;C, Build Your Brand und Fruit of the Loom.</span>
+        <span class="go">Zum Shop ↗</span>
+      </a>
+      <a class="panel shop" href="https://www.foxxshirts.de/unisex-hoodie-aus-bio-baumwolle/ep301" target="_blank" rel="noopener">
+        <span class="eyebrow">Foxxshirts.de</span>
+        <b>EP301 für Privat und Firmen</b>
+        <span>Einzelstücke mit Mehrwertsteuer, Rechnungskauf für Firmen.</span>
+        <span class="go">Zum Produkt ↗</span>
+      </a>
+      <a class="panel shop" href="https://tanteguerilla.com/Earth-Positive-EP301-Pullover-Hoodie-Black" target="_blank" rel="noopener">
+        <span class="eyebrow">Tante Guerilla</span>
+        <b>EP301 einzeln</b>
+        <span>Kleiner Shop, Einzelstücke mit Mehrwertsteuer.</span>
+        <span class="go">Zum Produkt ↗</span>
+      </a>
+    </div>
+  </section>
+</div>
+</body></html>
