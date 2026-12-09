@@ -293,12 +293,13 @@ button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 /* Adresse der Google-Tabelle (Apps-Script-Web-App, endet auf /exec). Leer = Vorschau ohne Speichern. */
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzamcjJrPd8RX2q8C890H3iD5pNm4YYt78kuh3oVTN3hBs-4H7m8q-dzI_doFCUBFd2/exec";
 const H=[
- ["Neutral","WH","White","#EFF3F8"],["Neutral","BON","Bone","#E7E0CB"],["Neutral","SA","Light Beige (Sand)","#CBBEA8"],
- ["Neutral","LHE","Light Heather","#A2ACAE"],["Neutral","GY","Light Grey","#939997"],["Neutral","DHE","Dark Heather","#727877"],
- ["Neutral","SGY","Stone Washed Grey","#535657"],["Neutral","LCH","Light Charcoal","#46565E"],["Neutral","FRNA","French Navy","#20324C"],["Neutral","BL","Black","#0F0D10"],
- ["Passend zur CI","MA","Burnt Yellow","#D79A32"],["Passend zur CI","FMU","Faded Mustard","#C99247"],["Passend zur CI","BD","Blue Dusk","#7297A6"],
- ["Passend zur CI","DE","Denim Blue","#2A455C"],["Passend zur CI","SSAG","Stone Washed Sage Green","#6A8D73"],["Passend zur CI","SGR","Stone Washed Green","#415649"],
- ["Passend zur CI","CHRE","Cherry Red","#6F192A"],["Passend zur CI","FBU","Faded Burgundy","#854663"]];
+ ["Neutral","BON","Bone","#E7E0CB"],["Neutral","SA","Light Beige (Sand)","#CBBEA8"],
+ ["Neutral","GY","Light Grey","#939997"],["Neutral","DHE","Dark Heather","#727877"],
+ ["Neutral","LCH","Light Charcoal","#46565E"],["Neutral","FBDG","Faded Black Deep Grey","#474445"],
+ ["Farbig","BD","Blue Dusk","#7297A6"],["Farbig","FNA","Faded Navy","#3A4B61"],
+ ["Farbig","FGR","Forest Green","#3D4C34"],["Farbig","FKH","Faded Khaki","#726C4E"],
+ ["Farbig","MA","Burnt Yellow","#D79A32"],["Farbig","FMU","Faded Mustard","#C99247"],
+ ["Farbig","CHRE","Cherry Red","#6F192A"],["Farbig","FBU","Faded Burgundy","#854663"],["Farbig","PR","Miami Pink","#B58D91"],["Farbig","FPK","Faded Pink","#D3AEBD"]];
 const P=[["#0C7174","Petrol"],["#32B1A7","Mint"],["#FF8000","Orange"],["#EF4F45","Rot"],["#EFCC45","Gelb"],["#3364C2","Blau"],["#A62B6D","Beere"]];
 const M=[["rundlauf","Rundlauf"],["schleife","Die Schleife"]];
 const S=["XS","S","M","L","XL","2XL","3XL"];
@@ -314,17 +315,17 @@ function paint(el,st){const h=hOf(st.h),v=vars(h[3],st.p);for(const k in v)el.st
 function stageHTML(m){return document.getElementById("tpl-"+m).innerHTML}
 
 /* Zustand: aus dem Link, sonst zuletzt gewählt, sonst Vorgabe */
-let st={h:"FRNA",p:"#0C7174",m:"rundlauf",name:"",size:""};
+let st={h:"FNA",p:"#0C7174",m:"rundlauf",name:"",size:""};
 try{Object.assign(st,JSON.parse(localStorage.getItem("qh-state")||"{}"))}catch(e){}
 const q=new URLSearchParams(location.search);
 if(hOf(q.get("h")))st.h=q.get("h"); if(pOf("#"+(q.get("p")||"").toUpperCase()))st.p="#"+q.get("p").toUpperCase(); if(mOf(q.get("m")))st.m=q.get("m");
-if(!hOf(st.h))st.h="FRNA"; if(!pOf(st.p))st.p="#0C7174"; if(!mOf(st.m))st.m="rundlauf"; if(!S.includes(st.size))st.size="";
+if(!hOf(st.h))st.h="FNA"; if(!pOf(st.p))st.p="#0C7174"; if(!mOf(st.m))st.m="rundlauf"; if(!S.includes(st.size))st.size="";
 let myId="";try{myId=localStorage.getItem("qh-id")||""}catch(e){}
 if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem("qh-id",myId)}catch(e){}}
 function save(){try{localStorage.setItem("qh-state",JSON.stringify(st))}catch(e){}}
 
 const btn=(k,v,label,bg,extra="")=>`<button type="button" data-k="${k}" data-v="${v}" title="${label}" aria-label="${label}" aria-pressed="false" ${bg?`style="background:${bg}"`:""}>${extra}</button>`;
-$("pick-h").innerHTML=["Neutral","Passend zur CI"].map(g=>`<small>${g}</small>`+H.filter(x=>x[0]===g).map(x=>btn("h",x[1],x[2],x[3])).join("")).join("");
+$("pick-h").innerHTML=["Neutral","Farbig"].map(g=>`<small>${g}</small>`+H.filter(x=>x[0]===g).map(x=>btn("h",x[1],x[2],x[3])).join("")).join("");
 $("pick-p").innerHTML=P.map(x=>btn("p",x[0],x[1],x[0])).join("");
 $("pick-m").innerHTML=M.map(x=>`<button type="button" data-k="m" data-v="${x[0]}" aria-pressed="false"><svg viewBox="0 0 300 340" aria-hidden="true"></svg>${x[1]}</button>`).join("");
 $("pick-s").innerHTML=S.map(x=>`<button type="button" data-k="size" data-v="${x}" aria-pressed="false">${x}</button>`).join("");
@@ -382,8 +383,8 @@ function showTeam(rows,note){
 }
 async function loadTeam(){
   if(!SCRIPT_URL){showTeam([
-    {m:"rundlauf",h:"FRNA",p:"#32B1A7",name:"Beispiel",demo:1},{m:"schleife",h:"BON",p:"#EF4F45",name:"Beispiel",demo:1},
-    {m:"schleife",h:"BL",p:"#EFCC45",name:"Beispiel",demo:1},{m:"rundlauf",h:"SSAG",p:"#FF8000",name:"Beispiel",demo:1}],"Vorschau: So sieht die Galerie aus, sobald die Tabelle verbunden ist.");return}
+    {m:"rundlauf",h:"FNA",p:"#32B1A7",name:"Beispiel",demo:1},{m:"schleife",h:"BON",p:"#EF4F45",name:"Beispiel",demo:1},
+    {m:"schleife",h:"FBDG",p:"#EFCC45",name:"Beispiel",demo:1},{m:"rundlauf",h:"BD",p:"#FF8000",name:"Beispiel",demo:1}],"Vorschau: So sieht die Galerie aus, sobald die Tabelle verbunden ist.");return}
   const timer=setTimeout(()=>$("team-n").textContent="Die Galerie lädt gerade langsam …",10000);
   try{const r=await fetch(SCRIPT_URL+"?t="+Date.now());const rows=await r.json();clearTimeout(timer);showTeam(Array.isArray(rows)?rows.reverse():[])}
   catch(e){clearTimeout(timer);$("team").innerHTML=`<div class="empty">Die Galerie konnte gerade nicht geladen werden. Bitte später noch einmal versuchen.</div>`}
