@@ -204,6 +204,11 @@ button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .mini p{padding:10px 14px 12px;font-size:.85rem;color:var(--muted)}
 .mini p b{display:block;color:var(--fg);font-size:.95rem}
 .mini.mine{outline:2px solid var(--accent);outline-offset:-2px}
+.mine-acts{display:flex;gap:6px;padding:0 14px 12px}
+.mine-acts button{font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.mine-acts button.rm{color:var(--no)}
+.mine-acts button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.edit-note{color:var(--accent);font-weight:600}
 .tag{font-size:.7rem;font-weight:600;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--muted)}
 .empty{background:var(--surface);border-radius:14px;padding:22px;color:var(--muted)}
 
@@ -277,10 +282,12 @@ button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
         <div class="field"><label for="f-name">Vorname oder Kürzel</label><input id="f-name" maxlength="30" autocomplete="given-name"></div>
         <div class="field"><label id="l-size">Größe</label><div class="sizes" id="pick-s" role="group" aria-labelledby="l-size"></div></div>
         <p class="hint">Der EP301 ist eher weit und lässig geschnitten. <a href="../hoodies/index.html#size-h">Maßtabelle ansehen</a></p>
-        <p class="hint">In der Galerie unten sehen alle Kolleginnen und Kollegen deinen Namen und deinen Hoodie, die Größe nicht.</p>
+        <p class="hint">In der Galerie unten sehen alle Kolleginnen und Kollegen deinen Namen und deinen Hoodie, die Größe nicht. Du kannst mehrere Hoodies anlegen und deine eigenen dort bearbeiten oder löschen.</p>
       </div>
+      <p class="hint edit-note" id="edit-note" hidden>Du bearbeitest gerade einen deiner Hoodies. Speichern ersetzt ihn in der Galerie.</p>
       <div class="acts">
         <button type="button" class="primary" id="b-send">Hoodie abschicken</button>
+        <button type="button" id="b-new" hidden>Bearbeiten abbrechen</button>
         <button type="button" id="b-png">Bild speichern</button>
         <button type="button" id="b-link">Link kopieren</button>
       </div>
@@ -325,8 +332,17 @@ try{Object.assign(st,JSON.parse(localStorage.getItem("qh-state")||"{}"))}catch(e
 const q=new URLSearchParams(location.search);
 if(hOf(q.get("h")))st.h=q.get("h"); if(pOf("#"+(q.get("p")||"").toUpperCase()))st.p="#"+q.get("p").toUpperCase(); if(mOf(q.get("m")))st.m=q.get("m");
 if(!hOf(st.h))st.h="FNA"; if(!pOf(st.p))st.p="#0C7174"; if(!mOf(st.m))st.m="rundlauf"; if(!S.includes(st.size))st.size="";
-let myId="";try{myId=localStorage.getItem("qh-id")||""}catch(e){}
-if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem("qh-id",myId)}catch(e){}}
+/* Eigene Hoodies: Jeder Hoodie hat eine geheime ID, die nur dieser Browser kennt.
+   Die Galerie liefert statt der ID nur einen Prüfschlüssel (Anfang des SHA-256), daran erkennen wir die eigenen. */
+let mine={};try{mine=JSON.parse(localStorage.getItem("qh-mine")||"{}")||{}}catch(e){}
+try{const old=localStorage.getItem("qh-id");if(old&&!mine[old])mine[old]={size:st.size||""}}catch(e){}
+let editId="",keyMap={},lastRows=[];
+const newId=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+function saveMine(){try{localStorage.setItem("qh-mine",JSON.stringify(mine))}catch(e){}}
+saveMine();
+async function keyOf(id){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(id));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}
+async function buildKeys(){keyMap={};for(const id of Object.keys(mine)){try{keyMap[await keyOf(id)]=id}catch(e){}}}
+function setMode(){$("b-send").textContent=editId?"Änderung speichern":"Hoodie abschicken";$("b-new").hidden=!editId;$("edit-note").hidden=!editId}
 function save(){try{localStorage.setItem("qh-state",JSON.stringify(st))}catch(e){}}
 
 const btn=(k,v,label,bg,extra="")=>`<button type="button" data-k="${k}" data-v="${v}" title="${label}" aria-label="${label}" aria-pressed="false" ${bg?`style="background:${bg}"`:""}>${extra}</button>`;
@@ -381,13 +397,14 @@ $("b-png").addEventListener("click",async()=>{
 });
 
 /* Galerie */
-function mini(r,mine){
-  return `<article class="mini${mine?" mine":""}" data-h="${r.h}" data-p="${r.p}"><div class="stage">${stageHTML(r.m)}</div><p><b>${esc(r.name||"Ohne Namen")}</b>${esc(mOf(r.m)[1])} · ${esc(hOf(r.h)[2])} · ${esc(pOf(r.p)[1])}${mine?' <span class="tag">deiner</span>':""}</p></article>`;
+function mini(r,own){
+  const acts=own?`<div class="mine-acts"><button type="button" data-edit="${esc(r.key)}">Bearbeiten</button><button type="button" class="rm" data-del="${esc(r.key)}">Löschen</button></div>`:"";
+  return `<article class="mini${own?" mine":""}" data-h="${r.h}" data-p="${r.p}"><div class="stage">${stageHTML(r.m)}</div><p><b>${esc(r.name||"Ohne Namen")}</b>${esc(mOf(r.m)[1])} · ${esc(hOf(r.h)[2])} · ${esc(pOf(r.p)[1])}${own?' <span class="tag">deiner</span>':""}</p>${acts}</article>`;
 }
 function showTeam(rows,note){
-  rows=rows.filter(r=>r&&mOf(r.m)&&hOf(r.h)&&pOf(r.p));
+  rows=rows.filter(r=>r&&mOf(r.m)&&hOf(r.h)&&pOf(r.p));lastRows=rows;
   const t=$("team");
-  t.innerHTML=rows.length?rows.map(r=>mini(r,r.id&&r.id===myId)).join(""):`<div class="empty">Noch keine Hoodies. Stell deinen zusammen und schick ihn ab, dann erscheint er hier als erster.</div>`;
+  t.innerHTML=rows.length?rows.map(r=>mini(r,!!(r.key&&keyMap[r.key]))).join(""):`<div class="empty">Noch keine Hoodies. Stell deinen zusammen und schick ihn ab, dann erscheint er hier als erster.</div>`;
   t.querySelectorAll(".mini").forEach(el=>paint(el,{h:el.dataset.h,p:el.dataset.p}));
   $("team-n").textContent=note||(rows.length===1?"1 Hoodie":rows.length+" Hoodies");
 }
@@ -395,6 +412,7 @@ async function loadTeam(){
   if(!SCRIPT_URL){showTeam([
     {m:"rundlauf",h:"FNA",p:"#32B1A7",name:"Beispiel",demo:1},{m:"schleife",h:"BON",p:"#EF4F45",name:"Beispiel",demo:1},
     {m:"schleife",h:"FBDG",p:"#EFCC45",name:"Beispiel",demo:1},{m:"rundlauf",h:"BD",p:"#FF8000",name:"Beispiel",demo:1}],"Vorschau: So sieht die Galerie aus, sobald die Tabelle verbunden ist.");return}
+  await buildKeys();
   const timer=setTimeout(()=>$("team-n").textContent="Die Galerie lädt gerade langsam …",10000);
   try{const r=await fetch(SCRIPT_URL+"?t="+Date.now());const rows=await r.json();clearTimeout(timer);showTeam(Array.isArray(rows)?rows.reverse():[])}
   catch(e){clearTimeout(timer);$("team").innerHTML=`<div class="empty">Die Galerie konnte gerade nicht geladen werden. Bitte später noch einmal versuchen.</div>`}
@@ -406,12 +424,37 @@ $("b-send").addEventListener("click",async()=>{
   if(!SCRIPT_URL){say("Vorschau: Die Google-Tabelle ist noch nicht verbunden, gespeichert wurde nichts.","err");return}
   const b=$("b-send");b.disabled=true;say("Wird gespeichert …");
   try{
-    const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({id:myId,name:st.name,size:st.size,m:st.m,h:st.h,p:st.p})});
+    const id=editId||newId(),wasEdit=!!editId;
+    const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({id,name:st.name,size:st.size,m:st.m,h:st.h,p:st.p})});
     const j=await r.json(); if(!j.ok)throw new Error(j.error||"Fehler");
-    say(j.updated?"Aktualisiert. Dein Hoodie in der Galerie ist jetzt auf dem neuen Stand.":"Gespeichert. Danke! Änderst du später etwas und schickst erneut, wird dein Eintrag ersetzt.","ok");loadTeam();
+    mine[id]={size:st.size};saveMine();editId="";setMode();
+    say(wasEdit?"Änderung gespeichert.":"Gespeichert. Danke! Du kannst gleich noch einen weiteren Hoodie zusammenstellen und abschicken.","ok");loadTeam();
   }catch(e){say("Speichern hat nicht geklappt. Bitte noch einmal versuchen.","err")}
   b.disabled=false;save();
 });
-render();loadTeam();
+$("b-new").addEventListener("click",()=>{editId="";setMode();say("Bearbeiten abgebrochen. Abschicken legt jetzt einen neuen Hoodie an.")});
+$("team").addEventListener("click",async e=>{
+  const ed=e.target.closest("button[data-edit]"),del=e.target.closest("button[data-del]");
+  if(ed){
+    const id=keyMap[ed.dataset.edit],r=lastRows.find(x=>x.key===ed.dataset.edit);if(!id||!r)return;
+    Object.assign(st,{m:r.m,h:r.h,p:r.p,name:r.name||"",size:(mine[id]&&mine[id].size)||st.size});
+    $("f-name").value=st.name;editId=id;setMode();render();
+    say("Hoodie geladen. Ändere, was du möchtest, und klick auf „Änderung speichern“.");
+    $("preview").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  if(del){
+    const id=keyMap[del.dataset.del];if(!id)return;
+    if(!del.dataset.armed){del.dataset.armed="1";del.textContent="Wirklich löschen?";setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent="Löschen"}},4000);return}
+    del.disabled=true;del.textContent="Wird gelöscht …";
+    try{
+      const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify({action:"delete",id})});
+      const j=await r.json();
+      if(!j.ok&&j.error!=="Nicht gefunden")throw new Error(j.error||"Fehler");
+      delete mine[id];saveMine();if(editId===id){editId="";setMode()}
+      say("Hoodie gelöscht.","ok");loadTeam();
+    }catch(err){del.disabled=false;delete del.dataset.armed;del.textContent="Löschen";say("Löschen hat nicht geklappt. Bitte noch einmal versuchen.","err")}
+  }
+});
+setMode();render();loadTeam();
 }</script>
 </body></html>
