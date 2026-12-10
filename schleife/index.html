@@ -1,0 +1,257 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>qualido Hoodies · Schleife: Varianten</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Figtree:wght@400;500;600;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Roboto+Slab:wght@700&amp;display=swap">
+<style>
+/* Layout: Arbeitswand – Kopf mit Baukasten, dann Ideenraster aus Karten (Vorder-/Rückseite nebeneinander), Serien, Generator, Notizen */
+:root{
+  --bg:#EDF1F0; --surface:#FFFFFF; --stage:#DCE4E2; --fg:#122B2A; --muted:#4D6361;
+  --line:#C8D4D1; --accent:#0C7174; --accent-2:#E86F12; --chip:#E3EAE8; --ok:#1E8A6E; --warn:#B9770E; --no:#A62B6D;
+  --font-display:"Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1817; --surface:#162221; --stage:#24312F; --fg:#E3EDEB; --muted:#9BB0AD;
+  --line:#2C3D3B; --accent:#4FC0B6; --accent-2:#FF9A3D; --chip:#1E2C2B; --ok:#23876D; --warn:#A86C0C; --no:#A0306C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1817; --surface:#162221; --stage:#24312F; --fg:#E3EDEB; --muted:#9BB0AD;
+  --line:#2C3D3B; --accent:#4FC0B6; --accent-2:#FF9A3D; --chip:#1E2C2B; --ok:#23876D; --warn:#A86C0C; --no:#A0306C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2rem)}
+h3{font-size:1.2rem;font-weight:500}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{max-width:62ch;color:var(--muted);font-size:1.05rem}
+
+header.top{padding-block:40px 28px;display:grid;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--accent)}
+.brand svg{width:96px;height:auto}
+.brief{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.brief span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.85rem}
+
+section{padding-block:36px 8px;display:grid;gap:20px}
+.sec-head{display:grid;gap:8px}
+
+/* Baukasten */
+.kit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
+.panel{background:var(--surface);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.elements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.elements{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.el{display:grid;gap:6px;justify-items:center;text-align:center;font-size:.8rem;color:var(--muted)}
+.el svg{width:100%;height:64px}
+.colors{display:grid;gap:10px}
+.swrow{display:flex;flex-wrap:wrap;gap:8px}
+.chipc{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.chipc i{width:26px;height:26px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots i{width:22px;height:22px;border-radius:50%;display:inline-block}
+
+/* Filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Auswahl */
+.card{position:relative}
+.card.gone{display:none}
+.del{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;cursor:pointer}
+.del:hover{border-color:var(--no)}
+.del input{width:16px;height:16px;margin:0;accent-color:var(--no);cursor:pointer}
+.selbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 16px}
+.selbar b{font-variant-numeric:tabular-nums}
+.selbar span{flex:1 1 220px;font-size:.88rem;color:var(--muted)}
+.selbar button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.selbar button.go{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.selbar button:disabled{opacity:.45;cursor:default}
+
+/* Karten */
+.group{display:grid;gap:12px;margin-top:28px}
+.group[hidden]{display:none}
+.grp-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--fg);padding-top:14px;font-size:1.45rem;font-family:var(--font-display);font-weight:700}
+.grp-h small{font-family:inherit;font-size:.85rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.group .lede{margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
+.card{background:var(--surface);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.stage{background:var(--stage);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 8px 6px}
+.side{display:grid;justify-items:center;gap:2px}
+.side svg{width:100%;height:auto;max-width:260px;aspect-ratio:300/340}
+.side small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.body{padding:16px 18px 18px;display:grid;gap:10px;align-content:start}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.num{font-family:var(--font-display);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.72rem;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.tech{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.tech b{font-weight:600;color:var(--fg)}
+.sd{display:flex;gap:8px;align-items:baseline;font-size:.82rem;color:var(--muted)}
+.sd .pill{flex:none;font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff}
+.sd .ja{background:var(--ok)}.sd .anpassen{background:var(--warn)}.sd .nein{background:var(--no)}
+.obs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.obs .panel{gap:6px;align-content:start}
+.obs .panel p{font-size:.9rem;color:var(--muted)}
+.obs .ref{font-size:.75rem;color:var(--accent);font-weight:600}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.guide .panel{gap:8px;align-content:start}
+.guide .panel p{font-size:.9rem}
+.guide .tip{color:var(--accent);font-weight:500}
+.swatches{display:flex;gap:6px;align-items:center}
+.swatches button{width:22px;height:22px;border-radius:50%;border:0;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.swatches button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+
+/* Serien */
+.series{background:var(--surface);border-radius:16px;padding:18px;display:grid;gap:14px}
+.row8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;background:var(--stage);border-radius:12px;padding:12px 8px}
+@media (max-width:820px){.row8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.row8 figure{margin:0;display:grid;justify-items:center;gap:2px}
+.row8 svg{width:100%;height:auto;aspect-ratio:300/340}
+.row8 figcaption{font-size:.72rem;color:var(--muted);text-align:center}
+.wide{background:var(--stage);border-radius:12px;padding:12px;overflow-x:auto}
+.wide svg{width:100%;min-width:560px;height:auto;display:block}
+
+/* Generator */
+.gen-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--surface);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.gen{grid-template-columns:1fr}}
+.gen .card .body{padding:12px 16px 14px}
+
+/* Notizen */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.notes ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.notes li{max-width:60ch}
+.pf{display:none}.show-pf .pf{display:inline}
+@media (prefers-reduced-motion:no-preference){.card svg{transition:opacity .2s}}
+
+/* Reiter zwischen den Seiten */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tabs a{font-size:.9rem;font-weight:600;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px}
+.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tabs a:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Farbwähler */
+.pick{display:grid;gap:8px}
+.pick-row{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:start}
+.pick-row>span{font-size:.75rem;font-weight:600;color:var(--muted);padding-top:4px}
+.pick .swatches{flex-wrap:wrap;gap:6px}
+.pick .swatches button{width:26px;height:26px}
+.pick-name{font-size:.82rem;color:var(--muted);min-height:1.3em}
+.pick-name b{color:var(--fg);font-weight:600}
+.swrow .grp{display:grid;gap:6px;width:100%}
+.swrow .grp small{font-size:.72rem;color:var(--muted)}
+.swrow .grp div{display:flex;flex-wrap:wrap;gap:6px}
+.swrow .grp i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.shop{text-decoration:none;color:var(--fg);gap:6px;align-content:start;border:1px solid transparent}
+.shop:hover{border-color:var(--accent)}
+.shop b{font-family:var(--font-display);font-size:1.2rem;font-weight:600}
+.shop span{font-size:.9rem;color:var(--muted)}
+.shop .go{color:var(--accent);font-weight:600}
+.shop:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* Hoodies: Favorit, Modellvergleich, Bezugsquellen */
+.fav{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media (max-width:820px){.fav{grid-template-columns:1fr}}
+.fav .panel{gap:10px;align-content:start}
+.fav h3{font-size:1.5rem;font-weight:600}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:.92rem}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.pgrp{display:grid;gap:10px;margin-top:6px}
+.pgrp h3{font-size:1.1rem;font-weight:600}.pgrp h3 small{font-size:.85rem;color:var(--muted);font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.pgrid figure{margin:0;background:#fff;border-radius:12px;padding:10px 10px 12px;display:grid;gap:6px}
+.pgrid img{width:100%;height:auto;aspect-ratio:400/520;object-fit:contain;display:block}
+.pgrid figcaption{font-weight:600;font-size:.9rem;color:#122B2A}.pgrid figcaption small{display:block;font-weight:400;font-size:.75rem;color:#4D6361}
+.cgrp{display:grid;gap:6px}.cgrp small{font-size:.75rem;font-weight:600;color:var(--muted)}
+.clist{display:flex;flex-wrap:wrap;gap:6px 14px}.clist span{display:flex;align-items:center;gap:6px;font-size:.85rem}
+.clist i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.cdots{display:flex;flex-wrap:wrap;gap:6px}
+.cdots i{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.tbl{background:var(--surface);border-radius:14px;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:760px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:.78rem;color:var(--muted);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{font-weight:600}
+.tbl tr.top td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.note{font-size:.82rem;color:var(--muted)}
+.guide .panel b{font-family:var(--font-display);font-size:1.1rem;font-weight:600}
+.guide .panel p{color:var(--muted)}
+.masse{margin:0;background:#fff;border-radius:16px;padding:12px;display:grid;gap:8px}
+.masse img{width:100%;height:auto;display:block;max-width:1000px;margin-inline:auto}
+.masse figcaption{font-size:.85rem;color:var(--muted,#4D6361);text-align:center}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:20px}
+.var{background:var(--surface);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.var .pair{background:#fff;display:grid;grid-template-columns:1fr 1fr;padding:12px 8px 6px}
+.var figure{margin:0}.var svg{width:100%;height:auto;display:block}
+.var figcaption{text-align:center;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#4D6361}
+.var .vmeta{padding:14px 18px 18px}.var h3{margin:0 0 6px;font-size:1.1rem}.var .num{color:var(--accent);margin-right:6px}
+.var .vmeta p{margin:0;color:var(--muted)}
+.shade{filter:grayscale(1) contrast(1.8) brightness(1.05);mix-blend-mode:soft-light;opacity:.85}
+.vnotes{display:grid;gap:8px;max-width:75ch;color:var(--muted)}
+</style>
+
+<style>.stage[hidden]{display:none}</style></head><body><div id="defs" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><svg width="0" height="0"><defs>
+<linearGradient id="g-teal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0C7174"></stop><stop offset="1" stop-color="#32B1A7"></stop></linearGradient>
+<linearGradient id="g-mint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#32B1A7"></stop><stop offset="1" stop-color="#86D1CB"></stop></linearGradient>
+<linearGradient id="g-dot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EF4F45"></stop><stop offset="1" stop-color="#EF8A45"></stop></linearGradient>
+<linearGradient id="g-orange" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#EF4F45"></stop><stop offset="1" stop-color="#EF9545"></stop></linearGradient>
+<linearGradient id="g-yellow" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#EFAB45"></stop><stop offset="1" stop-color="#EFC745"></stop></linearGradient>
+<linearGradient id="g-blue" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#3370C2"></stop><stop offset="1" stop-color="#339CC2"></stop></linearGradient>
+<linearGradient id="g-red" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#A62B6D"></stop><stop offset="1" stop-color="#E44A50"></stop></linearGradient>
+<linearGradient id="g-reflex" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECEFF2"></stop><stop offset="1" stop-color="#9AA0A8"></stop></linearGradient>
+<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000000" stop-opacity=".16"></stop><stop offset=".24" stop-color="#000000" stop-opacity="0"></stop><stop offset=".76" stop-color="#000000" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity=".16"></stop></linearGradient>
+<linearGradient id="shade-y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"></stop><stop offset="1" stop-color="#000000" stop-opacity=".12"></stop></linearGradient>
+<symbol id="s-ring" viewBox="0 0 284 285"><path fill-rule="evenodd" d="M141.868 284.464C63.7268 284.464 0 220.62 0 142.335C0 64.0506 63.7268 0.206543 141.868 0.206543C220.009 0.206543 283.736 64.0506 283.736 142.335C283.736 220.62 220.009 284.464 141.868 284.464ZM46.2773 142.335C46.2773 195.159 89.1412 238.101 141.868 238.101C194.594 238.101 237.458 195.159 237.458 142.335C237.458 89.512 194.594 46.5693 141.868 46.5693C89.1412 46.5693 46.2773 89.512 46.2773 142.335Z"></path></symbol>
+<symbol id="s-ringL" viewBox="0 0 181 181"><path fill-rule="evenodd" d="M90.5 130C112.315 130 130 112.315 130 90.5C130 68.6848 112.315 51 90.5 51C68.6848 51 51 68.6848 51 90.5C51 112.315 68.6848 130 90.5 130ZM90.5 181C140.482 181 181 140.482 181 90.5C181 40.5182 140.482 0 90.5 0C40.5182 0 0 40.5182 0 90.5C0 140.482 40.5182 181 90.5 181Z"></path></symbol>
+<symbol id="s-dot" viewBox="0 0 45 45"><circle cx="22.5" cy="22.5" r="22.5"></circle></symbol>
+<symbol id="s-cee" viewBox="0 0 282 282"><path d="M141 0C63.3369 0 0 63.3369 0 141C0 218.663 63.3369 282 141 282L259.003 282C271.821 282 282 271.821 282 259.003C282 246.185 271.821 236.005 259.003 236.005L141 236.005C88.5962 236.005 45.9946 193.404 45.9946 141C45.9946 88.5962 88.5963 45.9947 141 45.9947L259.003 45.9947C271.821 45.9947 282 35.8155 282 22.9973C282 10.1791 271.821 0 259.003 0L141 0Z"></path></symbol>
+<symbol id="s-pillH" viewBox="0 0 483 45"><rect width="483" height="45" rx="22.5"></rect></symbol>
+<symbol id="s-pillV" viewBox="0 0 45 241"><rect width="45" height="241" rx="22.5"></rect></symbol>
+<symbol id="s-hook" viewBox="0 0 478 287"><path d="M195.996 143.5L195.996 92.2858C195.996 79.2404 206.175 68.8808 218.993 68.8808C231.812 68.8808 241.991 79.2404 241.991 92.2858L241.991 143.5C241.991 196.833 284.593 240.19 336.998 240.19C389.402 240.19 432.005 196.833 432.005 143.5C432.005 90.1671 389.402 46.8102 336.998 46.8102L22.9977 46.8102C10.1793 46.8102 0 36.4505 0 23.405C0 10.3596 10.1793 0 22.9977 0L336.998 0C414.662 0 478 64.4598 478 143.5C478 222.54 414.662 287 336.998 287C259.334 287 195.996 222.54 195.996 143.5Z"></path></symbol>
+<symbol id="s-logo" viewBox="0 0 203.3 74.78"><path fill="currentColor" d="M30.45,74.78c-1.5,0-2.71-1.21-2.71-2.71V37.39c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42C7.44,53.97,0,46.54,0,37.39S7.44,20.81,16.58,20.81s16.58,7.44,16.58,16.58v34.68c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M53.77,53.97c-9.14,0-16.58-7.44-16.58-16.58v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,6.15,5,11.16,11.16,11.16s11.16-5,11.16-11.16v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,9.14-7.44,16.58-16.58,16.58Z"></path><path fill="currentColor" d="M104.83,53.97c-1.5,0-2.71-1.21-2.71-2.71v-13.87c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58v13.87c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M115.52,53.97c-1.5,0-2.71-1.21-2.71-2.71V2.71C112.81,1.21,114.02,0,115.52,0s2.71,1.21,2.71,2.71V51.26c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M126.21,53.97c-1.5,0-2.71-1.21-2.71-2.71V23.52c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v27.74c0,1.5-1.21,2.71-2.71,2.71Z"></path><path fill="currentColor" d="M149.53,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58h4.42c1.5,0,2.71,1.21,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16V2.71C160.69,1.21,161.9,0,163.4,0s2.71,1.21,2.71,2.71V37.39c0,9.14-7.44,16.58-16.58,16.58Z"></path><path fill="currentColor" d="M186.72,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58-7.44,16.58-16.58,16.58Zm0-27.74c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16-5-11.16-11.16-11.16Z"></path><circle cx="126.21" cy="9.65" r="2.71" style="fill:var(--dot,#FF8000)"></circle></symbol>
+<symbol id="s-l-q" viewBox="0 0 203.3 74.78"><path d="M30.45,74.78c-1.5,0-2.71-1.21-2.71-2.71V37.39c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42C7.44,53.97,0,46.54,0,37.39S7.44,20.81,16.58,20.81s16.58,7.44,16.58,16.58v34.68c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-u" viewBox="0 0 203.3 74.78"><path d="M53.77,53.97c-9.14,0-16.58-7.44-16.58-16.58v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,6.15,5,11.16,11.16,11.16s11.16-5,11.16-11.16v-13.87c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v13.87c0,9.14-7.44,16.58-16.58,16.58Z"></path></symbol><symbol id="s-l-a" viewBox="0 0 203.3 74.78"><path d="M104.83,53.97c-1.5,0-2.71-1.21-2.71-2.71v-13.87c0-6.15-5-11.16-11.16-11.16s-11.16,5-11.16,11.16,5,11.16,11.16,11.16h4.42c1.5,0,2.71,1.22,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58v13.87c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-l" viewBox="0 0 203.3 74.78"><path d="M115.52,53.97c-1.5,0-2.71-1.21-2.71-2.71V2.71C112.81,1.21,114.02,0,115.52,0s2.71,1.21,2.71,2.71V51.26c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-i" viewBox="0 0 203.3 74.78"><path d="M126.21,53.97c-1.5,0-2.71-1.21-2.71-2.71V23.52c0-1.5,1.21-2.71,2.71-2.71s2.71,1.21,2.71,2.71v27.74c0,1.5-1.21,2.71-2.71,2.71Z"></path></symbol><symbol id="s-l-d" viewBox="0 0 203.3 74.78"><path d="M149.53,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58h4.42c1.5,0,2.71,1.21,2.71,2.71s-1.21,2.71-2.71,2.71h-4.42c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16V2.71C160.69,1.21,161.9,0,163.4,0s2.71,1.21,2.71,2.71V37.39c0,9.14-7.44,16.58-16.58,16.58Z"></path></symbol><symbol id="s-l-o" viewBox="0 0 203.3 74.78"><path d="M186.72,53.97c-9.14,0-16.58-7.44-16.58-16.58s7.44-16.58,16.58-16.58,16.58,7.44,16.58,16.58-7.44,16.58-16.58,16.58Zm0-27.74c-6.15,0-11.16,5-11.16,11.16s5,11.16,11.16,11.16,11.16-5,11.16-11.16-5-11.16-11.16-11.16Z"></path></symbol>
+<symbol id="s-l-dot" viewBox="0 0 203.3 74.78"><circle cx="126.21" cy="9.65" r="2.71"></circle></symbol>
+<clipPath id="cp-body-f"><path d="M112,50 C98,54 84,58 72,66 L80,136 L80,312 Q80,322 90,322 L210,322 Q220,322 220,312 L220,136 L228,66 C216,58 202,54 188,50 Q150,84 112,50 Z"></path></clipPath>
+<clipPath id="cp-body-b"><path d="M112,50 C98,54 84,58 72,66 L80,136 L80,312 Q80,322 90,322 L210,322 Q220,322 220,312 L220,136 L228,66 C216,58 202,54 188,50 Q150,62 112,50 Z"></path></clipPath>
+<clipPath id="cp-sl"><path d="M72,66 C54,72 44,84 40,100 L20,286 Q20,296 30,297 L44,298 Q54,298 55,288 L68,172 L80,136 Z"></path></clipPath>
+<clipPath id="cp-sr"><path d="M228,66 C246,72 256,84 260,100 L280,286 Q280,296 270,297 L256,298 Q246,298 245,288 L232,172 L220,136 Z"></path></clipPath>
+<clipPath id="cp-hood"><path d="M110,52 C106,40 122,28 150,28 C178,28 194,40 190,52 L184,118 Q150,142 116,118 Z"></path></clipPath>
+<clipPath id="cp-pocket"><rect x="0" y="0" width="300" height="233"></rect></clipPath>
+<clipPath id="cp-win-b"><rect x="90" y="142" width="120" height="152"></rect></clipPath>
+<clipPath id="cp-win-f"><rect x="92" y="112" width="116" height="114"></rect></clipPath>
+</defs></svg></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="str" clipPathUnits="userSpaceOnUse"><polygon points="266,240 276,240 275,312 273,329 265,329 264,312"/><polygon points="339,240 349,240 345,317 344,334 337,334 337,317"/></clipPath></defs></svg><div class="wrap">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 203.3 74.78" role="img" aria-label="qualido"><use href="#s-logo" style="color:currentColor"></use></svg></div>
+    <div class="eyebrow">Mitarbeiter-Hoodies · Motiv Schleife</div>
+    <h1>Die Schleife: Varianten</h1>
+    <nav class="tabs" aria-label="Seiten"><a href="../hoodies/">Hoodies</a><a href="../konfigurator/">Mein Hoodie</a><a href="./" aria-current="page">Schleife: Varianten</a></nav>
+    <p class="lede">Alle Varianten der Schleife im direkten Vergleich, zur Übersicht in einer Farbkombination: Hoodie Bone, Druck Petrol. Vorne und hinten liegt die Schleife immer auf gleicher Höhe, damit der Druck an der Seite durchläuft.</p>
+  </header>
+  <section aria-label="Varianten"><div class="vars"><article class="var"><div class="pair" style="--pc:#0E7475"><figure><svg viewBox="0 0 600 779"><defs><clipPath id="c-f0" clipPathUnits="userSpaceOnUse"><rect x="100" y="20" width="395" height="716" rx="26"/></clipPath><mask id="m-f0" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="779"><g clip-path="url(#c-f0)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><use href="#s-hook" x="343.4" y="532.8" width="444.8" height="267.1"/></g></mask></defs><image href="../konfigurator/img/f-BON.webp" width="600" height="779"/><g clip-path="url(#c-f0)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><use href="#s-hook" x="343.4" y="532.8" width="444.8" height="267.1"/></g><image class="shade" href="../konfigurator/img/f-BON.webp" width="600" height="779" mask="url(#m-f0)"/><image href="../konfigurator/img/f-BON.webp" width="600" height="779" clip-path="url(#str)"/></svg><figcaption>Vorne</figcaption></figure><figure><svg viewBox="0 0 600 762"><defs><clipPath id="c-b0" clipPathUnits="userSpaceOnUse"><rect x="103" y="50" width="394" height="669" rx="26"/></clipPath><mask id="m-b0" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="762"><g clip-path="url(#c-b0)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-hook" x="-48.4" y="512.8" width="444.8" height="267.1"/></g></mask></defs><image href="../konfigurator/img/b-BON.webp" width="600" height="762"/><g clip-path="url(#c-b0)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-hook" x="-48.4" y="512.8" width="444.8" height="267.1"/></g><image class="shade" href="../konfigurator/img/b-BON.webp" width="600" height="762" mask="url(#m-b0)"/></svg><figcaption>Hinten</figcaption></figure></div><div class="vmeta"><h3><span class="num">Bisher</span> Aktueller Stand im Konfigurator</h3><p>So ist die Schleife gerade unter „Mein Hoodie“ eingebaut: kleiner, tief auf dem Rücken, über Naht und Bündchen gedruckt und unten angeschnitten.</p></div></article><article class="var"><div class="pair" style="--pc:#0E7475"><figure><svg viewBox="0 0 600 779"><defs><clipPath id="c-f1" clipPathUnits="userSpaceOnUse"><rect x="100" y="20" width="395" height="668" rx="0"/></clipPath><mask id="m-f1" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="779"><g clip-path="url(#c-f1)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M278.1 410.0 H495.0 V466.2 H278.1 A28.1 28.1 0 0 1 278.1 410.0 Z"/></g></mask></defs><image href="../konfigurator/img/f-BON.webp" width="600" height="779"/><g clip-path="url(#c-f1)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M278.1 410.0 H495.0 V466.2 H278.1 A28.1 28.1 0 0 1 278.1 410.0 Z"/></g><image class="shade" href="../konfigurator/img/f-BON.webp" width="600" height="779" mask="url(#m-f1)"/><image href="../konfigurator/img/f-BON.webp" width="600" height="779" clip-path="url(#str)"/></svg><figcaption>Vorne</figcaption></figure><figure><svg viewBox="0 0 600 762"><defs><clipPath id="c-b1" clipPathUnits="userSpaceOnUse"><rect x="103" y="50" width="394" height="618" rx="0"/></clipPath><mask id="m-b1" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="762"><g clip-path="url(#c-b1)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-hook" x="-93.6" y="390.0" width="573.6" height="344.4"/></g></mask></defs><image href="../konfigurator/img/b-BON.webp" width="600" height="762"/><g clip-path="url(#c-b1)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-hook" x="-93.6" y="390.0" width="573.6" height="344.4"/></g><image class="shade" href="../konfigurator/img/b-BON.webp" width="600" height="762" mask="url(#m-b1)"/></svg><figcaption>Hinten</figcaption></figure></div><div class="vmeta"><h3><span class="num">A</span> Groß, unten angeschnitten</h3><p>Große Schleife auf dem Rücken: Der Balken kommt über die Seitennaht, die Rundung endet vor der anderen Naht und wird unten an der Bündchennaht angeschnitten. Vorne kommt der Balken von der Seite, oberhalb der Tasche.</p></div></article><article class="var"><div class="pair" style="--pc:#0E7475"><figure><svg viewBox="0 0 600 779"><defs><clipPath id="c-f2" clipPathUnits="userSpaceOnUse"><rect x="100" y="20" width="395" height="716" rx="26"/></clipPath><mask id="m-f2" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="779"><g clip-path="url(#c-f2)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M275.7 410.0 H495.0 V461.5 H275.7 A25.7 25.7 0 0 1 275.7 410.0 Z"/></g></mask></defs><image href="../konfigurator/img/f-BON.webp" width="600" height="779"/><g clip-path="url(#c-f2)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M275.7 410.0 H495.0 V461.5 H275.7 A25.7 25.7 0 0 1 275.7 410.0 Z"/></g><image class="shade" href="../konfigurator/img/f-BON.webp" width="600" height="779" mask="url(#m-f2)"/><image href="../konfigurator/img/f-BON.webp" width="600" height="779" clip-path="url(#str)"/></svg><figcaption>Vorne</figcaption></figure><figure><svg viewBox="0 0 600 762"><defs><clipPath id="c-b2" clipPathUnits="userSpaceOnUse"><rect x="103" y="50" width="394" height="669" rx="26"/></clipPath><mask id="m-b2" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="762"><g clip-path="url(#c-b2)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-hook" x="-45.8" y="390.0" width="525.8" height="315.7"/></g></mask></defs><image href="../konfigurator/img/b-BON.webp" width="600" height="762"/><g clip-path="url(#c-b2)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-hook" x="-45.8" y="390.0" width="525.8" height="315.7"/></g><image class="shade" href="../konfigurator/img/b-BON.webp" width="600" height="762" mask="url(#m-b2)"/></svg><figcaption>Hinten</figcaption></figure></div><div class="vmeta"><h3><span class="num">A2a</span> Etwas kleiner, Schleife endet komplett auf dem Bündchen</h3><p>Die Rundung liegt vollständig auf dem Bündchen und endet kurz vor dessen Unterkante. Vorne und hinten auf gleicher Höhe.</p></div></article><article class="var"><div class="pair" style="--pc:#0E7475"><figure><svg viewBox="0 0 600 779"><defs><clipPath id="c-f3" clipPathUnits="userSpaceOnUse"><rect x="100" y="20" width="395" height="716" rx="26"/></clipPath><mask id="m-f3" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="779"><g clip-path="url(#c-f3)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M275.7 438.0 H495.0 V489.5 H275.7 A25.7 25.7 0 0 1 275.7 438.0 Z"/></g></mask></defs><image href="../konfigurator/img/f-BON.webp" width="600" height="779"/><g clip-path="url(#c-f3)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-logo" x="353.0" y="285.3" width="80.0" height="29.4"/><path d="M275.7 438.0 H495.0 V489.5 H275.7 A25.7 25.7 0 0 1 275.7 438.0 Z"/></g><image class="shade" href="../konfigurator/img/f-BON.webp" width="600" height="779" mask="url(#m-f3)"/><image href="../konfigurator/img/f-BON.webp" width="600" height="779" clip-path="url(#str)"/></svg><figcaption>Vorne</figcaption></figure><figure><svg viewBox="0 0 600 762"><defs><clipPath id="c-b3" clipPathUnits="userSpaceOnUse"><rect x="103" y="50" width="394" height="669" rx="26"/></clipPath><mask id="m-b3" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="762"><g clip-path="url(#c-b3)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-hook" x="-45.8" y="418.0" width="525.8" height="315.7"/></g></mask></defs><image href="../konfigurator/img/b-BON.webp" width="600" height="762"/><g clip-path="url(#c-b3)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-hook" x="-45.8" y="418.0" width="525.8" height="315.7"/></g><image class="shade" href="../konfigurator/img/b-BON.webp" width="600" height="762" mask="url(#m-b3)"/></svg><figcaption>Hinten</figcaption></figure></div><div class="vmeta"><h3><span class="num">A2b</span> Etwas kleiner, an der Bündchenkante angeschnitten</h3><p>Die äußere Rundung wird an der Unterkante des Bündchens angeschnitten, der innere Bogen endet auf dem Bündchen.</p></div></article><article class="var"><div class="pair" style="--pc:#0E7475"><figure><svg viewBox="0 0 600 779"><defs><clipPath id="c-f4" clipPathUnits="userSpaceOnUse"><rect x="100" y="20" width="395" height="668" rx="0"/></clipPath><mask id="m-f4" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="779"><g clip-path="url(#c-f4)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-logo" x="353.0" y="235.3" width="80.0" height="29.4"/><path d="M329.9 440.0 H495.0 V479.8 H329.9 A19.9 19.9 0 0 1 329.9 440.0 Z"/></g></mask></defs><image href="../konfigurator/img/f-BON.webp" width="600" height="779"/><g clip-path="url(#c-f4)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-logo" x="353.0" y="235.3" width="80.0" height="29.4"/><path d="M329.9 440.0 H495.0 V479.8 H329.9 A19.9 19.9 0 0 1 329.9 440.0 Z"/></g><image class="shade" href="../konfigurator/img/f-BON.webp" width="600" height="779" mask="url(#m-f4)"/><image href="../konfigurator/img/f-BON.webp" width="600" height="779" clip-path="url(#str)"/></svg><figcaption>Vorne</figcaption></figure><figure><svg viewBox="0 0 600 762"><defs><clipPath id="c-b4" clipPathUnits="userSpaceOnUse"><rect x="103" y="50" width="394" height="618" rx="0"/></clipPath><mask id="m-b4" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="762"><g clip-path="url(#c-b4)" fill="#fff" style="color:#fff;--dot:#fff"><use href="#s-hook" x="38.0" y="420.0" width="406.3" height="243.9"/></g></mask></defs><image href="../konfigurator/img/b-BON.webp" width="600" height="762"/><g clip-path="url(#c-b4)" style="fill:var(--pc);color:var(--pc);--dot:var(--pc)"><use href="#s-hook" x="38.0" y="420.0" width="406.3" height="243.9"/></g><image class="shade" href="../konfigurator/img/b-BON.webp" width="600" height="762" mask="url(#m-b4)"/></svg><figcaption>Hinten</figcaption></figure></div><div class="vmeta"><h3><span class="num">B</span> Ganze Schleife über dem Bündchen</h3><p>Die Schleife ist auf dem Rücken vollständig zu sehen und endet über dem Bündchen. Vorne läuft der Balken auf gleicher Höhe von der Seite herein, oberhalb der Tasche.</p></div></article></div></section>
+  <section aria-labelledby="hint-h">
+    <h2 id="hint-h">Gut zu wissen</h2>
+    <div class="vnotes">
+      <p><b>Seitennaht:</b> Über die Seitennaht drucken wir nur auf einer Seite, dort, wo der Balken von vorne nach hinten läuft. Auf der anderen Seite endet die Schleife vor der Naht.</p>
+      <p><b>Bündchen:</b> Endet die Rundung auf dem gerippten Bündchen (A2a, A2b), ist das beim Druck heikel: Das Bündchen dehnt sich, der Druck kann dort brechen oder ungleichmäßig wirken.</p>
+      <p><b>Größen:</b> Das Motiv hat eine feste Größe. Auf einem kleinen Hoodie wirkt es größer und reicht näher an die Ränder, auf einem großen wirkt es kleiner.</p>
+      <p><b>Farben:</b> Die Ansicht ist eine Simulation auf Produktfotos. Die Druckfarbe wirkt je nach Hoodie-Farbe unterschiedlich, eine 100&nbsp;% farbechte Wiedergabe können wir nicht garantieren.</p>
+    </div>
+  </section>
+</div>
+</body></html>
