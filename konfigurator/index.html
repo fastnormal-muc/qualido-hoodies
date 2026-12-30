@@ -209,6 +209,7 @@ button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .mine-acts button.rm{color:var(--no)}
 .mine-acts button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 .edit-note{color:var(--accent);font-weight:600}
+.note-r{margin:-4px 14px 12px;font-size:.82rem;font-weight:600;color:#C62828}
 .tag{font-size:.7rem;font-weight:600;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--muted)}
 .empty{background:var(--surface);border-radius:14px;padding:22px;color:var(--muted)}
 
@@ -399,7 +400,7 @@ $("b-png").addEventListener("click",async()=>{
 /* Galerie */
 function mini(r,own){
   const acts=own?`<div class="mine-acts"><button type="button" data-edit="${esc(r.key)}">Bearbeiten</button><button type="button" class="rm" data-del="${esc(r.key)}">Löschen</button></div>`:"";
-  return `<article class="mini${own?" mine":""}" data-h="${r.h}" data-p="${r.p}"><div class="stage">${stageHTML(r.m)}</div><p><b>${esc(r.name||"Ohne Namen")}</b>${esc(mOf(r.m)[1])} · ${esc(hOf(r.h)[2])} · ${esc(pOf(r.p)[1])}${own?' <span class="tag">deiner</span>':""}</p>${acts}</article>`;
+  return `<article class="mini${own?" mine":""}" data-h="${r.h}" data-p="${r.p}"><div class="stage">${stageHTML(r.m)}</div><p><b>${esc(r.name||"Ohne Namen")}</b>${esc(mOf(r.m)[1])} · ${esc(hOf(r.h)[2])} · ${esc(pOf(r.p)[1])}${own?' <span class="tag">deiner</span>':""}</p>${r.note?`<div class="note-r">${esc(r.note)}</div>`:""}${acts}</article>`;
 }
 function showTeam(rows,note){
   rows=rows.filter(r=>r&&mOf(r.m)&&hOf(r.h)&&pOf(r.p));lastRows=rows;
